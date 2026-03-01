@@ -5,7 +5,7 @@
 ![Status](https://img.shields.io/badge/status-Active-success.svg)
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 
-**InsightX** is an executive-level BI platform designed to convert natural-language questions about UPI transaction data into structured analytical insights and executive narratives. 
+**InsightX** is an executive-level AI platform designed to convert natural-language questions about UPI transaction data into structured analytical insights and executive narratives. 
 
 This repository houses **Module 2: The Insight Engine**, the analytical core of the platform. It takes semantic logic (parsed by Module 1) and executes deep-dive data operations to generate a rich, standardized JSON insight schema, which is then fed into the Narrative Generator (Module 3).
 
