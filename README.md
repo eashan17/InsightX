@@ -1,5 +1,5 @@
 # InsightX
-# ⚡ InsightX: Insight Engine (Module 2)
+# ⚡ InsightX: Insight Engine
 
 ![Version](https://img.shields.io/badge/version-2.0.1-blue.svg)
 ![Status](https://img.shields.io/badge/status-Active-success.svg)
