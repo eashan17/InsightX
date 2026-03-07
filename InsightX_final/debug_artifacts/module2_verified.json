@@ -1,0 +1,574 @@
+[
+  {
+    "query_id": 1,
+    "query": "What was the total value (in INR) of all successful P2M (Person-to-Merchant) transactions in 2024?",
+    "logic": {
+      "target_column": "amount (INR)",
+      "target_value": null,
+      "operation": "SUM",
+      "group_by": [],
+      "filters": [
+        {
+          "column": "transaction type",
+          "operator": "==",
+          "value": "P2M"
+        },
+        {
+          "column": "transaction_status",
+          "operator": "==",
+          "value": "SUCCESS"
+        }
+      ],
+      "sort": null
+    },
+    "module2_output": {
+      "primary_metric": {
+        "value": 109710000.0,
+        "sample_size": 83321,
+        "operation": "SUM",
+        "target_column": "amount (INR)",
+        "is_grouped": false
+      },
+      "baseline": {
+        "available": true,
+        "baseline_value": 77795453.0,
+        "baseline_description": "average sum per transaction type (4 categories)",
+        "relative_difference": 41.02,
+        "multiplier": 1.4102,
+        "baseline_sample_size": 237624
+      },
+      "structural_insight": {
+        "available": true,
+        "type": "concentration",
+        "details": {
+          "mean": 1316.71,
+          "median": 632.0,
+          "std": 1847.26,
+          "coefficient_of_variation": 1.4029,
+          "iqr": 1315.0,
+          "q1": 291.0,
+          "q3": 1606.0,
+          "skewness": 3.8095,
+          "top_10_percent_contribution": 0.4294,
+          "bottom_50_percent_contribution": 0.1157,
+          "sample_size": 83321
+        },
+        "strongest_signal": {
+          "signal_type": "concentration",
+          "context": "individual amount (INR) in the filtered data",
+          "description_data": {
+            "top_10_percent_contribution": 0.4294,
+            "bottom_50_percent_contribution": 0.1157
+          }
+        },
+        "flags": {
+          "skew_flag": true,
+          "high_dispersion_flag": true,
+          "tight_distribution_flag": false,
+          "concentration_flag": true
+        }
+      },
+      "relational_insight": {
+        "available": false,
+        "reason": "no_significant_association_found"
+      },
+      "metadata": {
+        "sample_size": 83321,
+        "operation": "SUM",
+        "target_column": "amount (INR)",
+        "filters": [
+          {
+            "column": "transaction type",
+            "operator": "==",
+            "value": "P2M"
+          },
+          {
+            "column": "transaction_status",
+            "operator": "==",
+            "value": "SUCCESS"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "query_id": 2,
+    "query": "Which merchant category recorded the highest average transaction size?",
+    "logic": {
+      "target_column": "amount (INR)",
+      "target_value": null,
+      "operation": "AVG",
+      "group_by": [
+        "merchant_category"
+      ],
+      "filters": [],
+      "sort": {
+        "column": "amount (INR)",
+        "order": "DESC",
+        "limit": 1
+      }
+    },
+    "module2_output": {
+      "primary_metric": {
+        "value": {
+          "Education": 5094.017636220058,
+          "Entertainment": 413.32537432224046,
+          "Food": 531.6944800341661,
+          "Fuel": 1555.3834337469577,
+          "Grocery": 1166.3509786654924,
+          "Healthcare": 542.8539050777857,
+          "Other": 848.7775495408409,
+          "Shopping": 2573.0853976968397,
+          "Transport": 308.0037801541905,
+          "Utilities": 2361.1103053093384
+        },
+        "sample_size": 250000,
+        "operation": "AVG",
+        "target_column": "amount (INR)",
+        "is_grouped": true,
+        "group_count": 10
+      },
+      "baseline": {
+        "available": true,
+        "baseline_value": 1539.4603,
+        "baseline_description": "average across 10 merchant category groups",
+        "relative_difference": 0.0,
+        "multiplier": 1.0,
+        "baseline_sample_size": 10
+      },
+      "structural_insight": {
+        "available": true,
+        "type": "concentration",
+        "details": {
+          "mean": 1311.76,
+          "median": 629.0,
+          "std": 1848.06,
+          "coefficient_of_variation": 1.4088,
+          "iqr": 1308.0,
+          "q1": 288.0,
+          "q3": 1596.0,
+          "skewness": 3.9239,
+          "top_10_percent_contribution": 0.4302,
+          "bottom_50_percent_contribution": 0.1155,
+          "sample_size": 250000
+        },
+        "strongest_signal": {
+          "signal_type": "concentration",
+          "context": "individual amount (INR) in the filtered data",
+          "description_data": {
+            "top_10_percent_contribution": 0.4302,
+            "bottom_50_percent_contribution": 0.1155
+          }
+        },
+        "flags": {
+          "skew_flag": true,
+          "high_dispersion_flag": true,
+          "tight_distribution_flag": false,
+          "concentration_flag": true
+        }
+      },
+      "relational_insight": {
+        "available": false,
+        "reason": "no_significant_association_found"
+      },
+      "metadata": {
+        "sample_size": 250000,
+        "operation": "AVG",
+        "target_column": "amount (INR)"
+      }
+    }
+  },
+  {
+    "query_id": 3,
+    "query": "What are the top three sender states based purely on total transaction volume?",
+    "logic": {
+      "target_column": "amount (INR)",
+      "target_value": null,
+      "operation": "SUM",
+      "group_by": [
+        "sender_state"
+      ],
+      "filters": [],
+      "sort": {
+        "column": "amount (INR)",
+        "order": "DESC",
+        "limit": 3
+      }
+    },
+    "module2_output": {
+      "primary_metric": {
+        "value": {
+          "Andhra Pradesh": 25952619,
+          "Delhi": 32689865,
+          "Gujarat": 25988190,
+          "Karnataka": 38451158,
+          "Maharashtra": 49043948,
+          "Rajasthan": 26730470,
+          "Tamil Nadu": 33343518,
+          "Telangana": 29750930,
+          "Uttar Pradesh": 40035717,
+          "West Bengal": 25952594
+        },
+        "sample_size": 250000,
+        "operation": "SUM",
+        "target_column": "amount (INR)",
+        "is_grouped": true,
+        "group_count": 10
+      },
+      "baseline": {
+        "available": true,
+        "baseline_value": 32793900.9,
+        "baseline_description": "average across 10 sender state groups",
+        "relative_difference": 0.0,
+        "multiplier": 1.0,
+        "baseline_sample_size": 10
+      },
+      "structural_insight": {
+        "available": true,
+        "type": "concentration",
+        "details": {
+          "mean": 1311.76,
+          "median": 629.0,
+          "std": 1848.06,
+          "coefficient_of_variation": 1.4088,
+          "iqr": 1308.0,
+          "q1": 288.0,
+          "q3": 1596.0,
+          "skewness": 3.9239,
+          "top_10_percent_contribution": 0.4302,
+          "bottom_50_percent_contribution": 0.1155,
+          "sample_size": 250000
+        },
+        "strongest_signal": {
+          "signal_type": "concentration",
+          "context": "individual amount (INR) in the filtered data",
+          "description_data": {
+            "top_10_percent_contribution": 0.4302,
+            "bottom_50_percent_contribution": 0.1155
+          }
+        },
+        "flags": {
+          "skew_flag": true,
+          "high_dispersion_flag": true,
+          "tight_distribution_flag": false,
+          "concentration_flag": true
+        }
+      },
+      "relational_insight": {
+        "available": false,
+        "reason": "no_significant_association_found"
+      },
+      "metadata": {
+        "sample_size": 250000,
+        "operation": "SUM",
+        "target_column": "amount (INR)"
+      }
+    }
+  },
+  {
+    "query_id": 10,
+    "query": "Which specific sender age group has the highest average transaction amount for the 'Shopping' category?",
+    "logic": {
+      "target_column": "amount (INR)",
+      "target_value": null,
+      "operation": "AVG",
+      "group_by": [
+        "sender_age_group"
+      ],
+      "filters": [
+        {
+          "column": "merchant_category",
+          "operator": "==",
+          "value": "Shopping"
+        }
+      ],
+      "sort": {
+        "column": "amount (INR)",
+        "order": "DESC",
+        "limit": 1
+      }
+    },
+    "module2_output": {
+      "primary_metric": {
+        "value": {
+          "18-25": 3034.8951976651633,
+          "26-35": 2741.4485329718214,
+          "36-45": 2312.2876712328766,
+          "46-55": 1948.52444589309,
+          "56+": 1660.9919624916276
+        },
+        "sample_size": 29872,
+        "operation": "AVG",
+        "target_column": "amount (INR)",
+        "is_grouped": true,
+        "group_count": 5
+      },
+      "baseline": {
+        "available": true,
+        "baseline_value": 2339.6296,
+        "baseline_description": "average across 5 sender age group groups",
+        "relative_difference": 0.0,
+        "multiplier": 1.0,
+        "baseline_sample_size": 5
+      },
+      "structural_insight": {
+        "available": true,
+        "type": "skewness",
+        "details": {
+          "mean": 2573.09,
+          "median": 1564.0,
+          "std": 2617.67,
+          "coefficient_of_variation": 1.0173,
+          "iqr": 3142.25,
+          "q1": 639.0,
+          "q3": 3781.25,
+          "skewness": 1.7272,
+          "top_10_percent_contribution": 0.3316,
+          "bottom_50_percent_contribution": 0.138,
+          "sample_size": 29872
+        },
+        "strongest_signal": {
+          "signal_type": "skewness",
+          "context": "individual amount (INR) in the filtered data",
+          "description_data": {
+            "skewness": 1.7272,
+            "mean": 2573.09,
+            "median": 1564.0
+          }
+        },
+        "flags": {
+          "skew_flag": true,
+          "high_dispersion_flag": true,
+          "tight_distribution_flag": false,
+          "concentration_flag": false
+        }
+      },
+      "relational_insight": {
+        "available": false,
+        "reason": "no_significant_association_found"
+      },
+      "metadata": {
+        "sample_size": 29872,
+        "operation": "AVG",
+        "target_column": "amount (INR)",
+        "filters": [
+          {
+            "column": "merchant_category",
+            "operator": "==",
+            "value": "Shopping"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "query_id": 11,
+    "query": "What is the most frequently used merchant category for weekend transactions originating in Maharashtra?",
+    "logic": {
+      "target_column": "merchant_category",
+      "target_value": null,
+      "operation": "COUNT",
+      "group_by": [
+        "merchant_category"
+      ],
+      "filters": [
+        {
+          "column": "is_weekend",
+          "operator": "==",
+          "value": 1
+        },
+        {
+          "column": "sender_state",
+          "operator": "==",
+          "value": "Maharashtra"
+        }
+      ],
+      "sort": {
+        "column": "count",
+        "order": "DESC",
+        "limit": 1
+      }
+    },
+    "module2_output": {
+      "primary_metric": {
+        "value": {
+          "Education": 348,
+          "Entertainment": 833,
+          "Food": 1561,
+          "Fuel": 1107,
+          "Grocery": 2071,
+          "Healthcare": 500,
+          "Other": 1059,
+          "Shopping": 1274,
+          "Transport": 841,
+          "Utilities": 945
+        },
+        "sample_size": 10539,
+        "operation": "COUNT",
+        "target_column": "merchant_category",
+        "is_grouped": true,
+        "group_count": 10
+      },
+      "baseline": {
+        "available": true,
+        "baseline_value": 1053.9,
+        "baseline_description": "average across 10 merchant category groups",
+        "relative_difference": 0.0,
+        "multiplier": 1.0,
+        "baseline_sample_size": 10
+      },
+      "structural_insight": {
+        "available": false,
+        "reason": "count_metric_no_structural",
+        "details": {
+          "total_count": 10539
+        }
+      },
+      "relational_insight": {
+        "available": false,
+        "reason": "no_significant_association_found"
+      },
+      "metadata": {
+        "sample_size": 10539,
+        "operation": "COUNT",
+        "target_column": "merchant_category",
+        "filters": [
+          {
+            "column": "is_weekend",
+            "operator": "==",
+            "value": 1
+          },
+          {
+            "column": "sender_state",
+            "operator": "==",
+            "value": "Maharashtra"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "query_id": 14,
+    "query": "How many successful P2P transactions over INR 5,000 occurred exactly between 2 AM and 4 AM on Sundays from senders located in Delhi?",
+    "logic": {
+      "target_column": "transaction id",
+      "target_value": null,
+      "operation": "COUNT",
+      "group_by": [],
+      "filters": [
+        {
+          "column": "transaction_status",
+          "operator": "==",
+          "value": "SUCCESS"
+        },
+        {
+          "column": "transaction type",
+          "operator": "==",
+          "value": "P2P"
+        },
+        {
+          "column": "amount (INR)",
+          "operator": ">",
+          "value": 5000
+        },
+        {
+          "column": "hour_of_day",
+          "operator": ">=",
+          "value": 2
+        },
+        {
+          "column": "hour_of_day",
+          "operator": "<",
+          "value": 4
+        },
+        {
+          "column": "day_of_week",
+          "operator": "==",
+          "value": "Sunday"
+        },
+        {
+          "column": "sender_state",
+          "operator": "==",
+          "value": "Delhi"
+        }
+      ],
+      "sort": null
+    },
+    "module2_output": {
+      "primary_metric": {
+        "value": 0,
+        "sample_size": 0,
+        "operation": "COUNT",
+        "target_column": "transaction id",
+        "is_grouped": false
+      },
+      "baseline": {
+        "available": true,
+        "baseline_value": 1541.0,
+        "baseline_description": "average count per sender state (10 categories)",
+        "relative_difference": -100.0,
+        "multiplier": 0.0,
+        "baseline_sample_size": 15410
+      },
+      "structural_insight": {
+        "available": false,
+        "reason": "count_metric_no_structural",
+        "details": {
+          "total_count": 0
+        }
+      },
+      "relational_insight": {
+        "available": false,
+        "reason": "no_significant_association_found"
+      },
+      "metadata": {
+        "sample_size": 0,
+        "operation": "COUNT",
+        "target_column": "transaction id",
+        "filters": [
+          {
+            "column": "transaction_status",
+            "operator": "==",
+            "value": "SUCCESS"
+          },
+          {
+            "column": "transaction type",
+            "operator": "==",
+            "value": "P2P"
+          },
+          {
+            "column": "amount (INR)",
+            "operator": ">",
+            "value": 5000
+          },
+          {
+            "column": "hour_of_day",
+            "operator": ">=",
+            "value": 2
+          },
+          {
+            "column": "hour_of_day",
+            "operator": "<",
+            "value": 4
+          },
+          {
+            "column": "day_of_week",
+            "operator": "==",
+            "value": "Sunday"
+          },
+          {
+            "column": "sender_state",
+            "operator": "==",
+            "value": "Delhi"
+          }
+        ]
+      },
+      "warnings": [
+        {
+          "code": "VERY_SMALL_SAMPLE",
+          "detail": "Only 0 rows after filtering. Results may not be statistically meaningful."
+        }
+      ]
+    }
+  }
+]

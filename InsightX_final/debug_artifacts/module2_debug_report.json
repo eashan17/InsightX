@@ -1,0 +1,23 @@
+{
+  "total_records": 6,
+  "success_records": 6,
+  "exceptions": [],
+  "warnings": [
+    {
+      "query_id": 14,
+      "codes": [
+        "VERY_SMALL_SAMPLE"
+      ],
+      "details": [
+        "Only 0 rows after filtering. Results may not be statistically meaningful."
+      ]
+    }
+  ],
+  "potential_issues": [
+    {
+      "query_id": 14,
+      "query": "How many successful P2P transactions over INR 5,000 occurred exactly between 2 AM and 4 AM on Sundays from senders located in Delhi?",
+      "issue": "empty_or_missing_sample_size=0"
+    }
+  ]
+}

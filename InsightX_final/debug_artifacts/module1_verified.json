@@ -1,0 +1,488 @@
+[
+  {
+    "query_id": 1,
+    "query": "What was the total value (in INR) of all successful P2M (Person-to-Merchant) transactions in 2024?",
+    "module1_output": {
+      "status": "SUCCESS",
+      "logic": {
+        "target_column": "amount (INR)",
+        "target_value": null,
+        "operation": "SUM",
+        "group_by": [],
+        "filters": [
+          {
+            "column": "transaction type",
+            "operator": "==",
+            "value": "P2M"
+          },
+          {
+            "column": "transaction_status",
+            "operator": "==",
+            "value": "SUCCESS"
+          }
+        ],
+        "sort": null
+      },
+      "raw_json": {
+        "intent": "AGGREGATION",
+        "confidence_score": 90,
+        "clarification_needed": false,
+        "clarification_question": null,
+        "logic": {
+          "target_column": "amount (INR)",
+          "target_value": null,
+          "operation": "SUM",
+          "group_by": [],
+          "filters": [
+            {
+              "column": "transaction type",
+              "operator": "==",
+              "value": "P2M"
+            },
+            {
+              "column": "transaction_status",
+              "operator": "==",
+              "value": "SUCCESS"
+            }
+          ],
+          "sort": null
+        }
+      }
+    },
+    "logic": {
+      "target_column": "amount (INR)",
+      "target_value": null,
+      "operation": "SUM",
+      "group_by": [],
+      "filters": [
+        {
+          "column": "transaction type",
+          "operator": "==",
+          "value": "P2M"
+        },
+        {
+          "column": "transaction_status",
+          "operator": "==",
+          "value": "SUCCESS"
+        }
+      ],
+      "sort": null
+    }
+  },
+  {
+    "query_id": 2,
+    "query": "Which merchant category recorded the highest average transaction size?",
+    "module1_output": {
+      "status": "SUCCESS",
+      "logic": {
+        "target_column": "amount (INR)",
+        "target_value": null,
+        "operation": "AVG",
+        "group_by": [
+          "merchant_category"
+        ],
+        "filters": [],
+        "sort": {
+          "column": "amount (INR)",
+          "order": "DESC",
+          "limit": 1
+        }
+      },
+      "raw_json": {
+        "intent": "COMPARISON",
+        "confidence_score": 90,
+        "clarification_needed": false,
+        "clarification_question": null,
+        "logic": {
+          "target_column": "amount (INR)",
+          "target_value": null,
+          "operation": "AVG",
+          "group_by": [
+            "merchant_category"
+          ],
+          "filters": [],
+          "sort": {
+            "column": "amount (INR)",
+            "order": "DESC",
+            "limit": 1
+          }
+        }
+      }
+    },
+    "logic": {
+      "target_column": "amount (INR)",
+      "target_value": null,
+      "operation": "AVG",
+      "group_by": [
+        "merchant_category"
+      ],
+      "filters": [],
+      "sort": {
+        "column": "amount (INR)",
+        "order": "DESC",
+        "limit": 1
+      }
+    }
+  },
+  {
+    "query_id": 3,
+    "query": "What are the top three sender states based purely on total transaction volume?",
+    "module1_output": {
+      "status": "SUCCESS",
+      "logic": {
+        "target_column": "amount (INR)",
+        "target_value": null,
+        "operation": "SUM",
+        "group_by": [
+          "sender_state"
+        ],
+        "filters": [],
+        "sort": {
+          "column": "amount (INR)",
+          "order": "DESC",
+          "limit": 3
+        }
+      },
+      "raw_json": {
+        "intent": "COMPARISON",
+        "confidence_score": 90,
+        "clarification_needed": false,
+        "clarification_question": null,
+        "logic": {
+          "target_column": "amount (INR)",
+          "target_value": null,
+          "operation": "SUM",
+          "group_by": [
+            "sender_state"
+          ],
+          "filters": [],
+          "sort": {
+            "column": "amount (INR)",
+            "order": "DESC",
+            "limit": 3
+          }
+        }
+      }
+    },
+    "logic": {
+      "target_column": "amount (INR)",
+      "target_value": null,
+      "operation": "SUM",
+      "group_by": [
+        "sender_state"
+      ],
+      "filters": [],
+      "sort": {
+        "column": "amount (INR)",
+        "order": "DESC",
+        "limit": 3
+      }
+    }
+  },
+  {
+    "query_id": 10,
+    "query": "Which specific sender age group has the highest average transaction amount for the 'Shopping' category?",
+    "module1_output": {
+      "status": "SUCCESS",
+      "logic": {
+        "target_column": "amount (INR)",
+        "target_value": null,
+        "operation": "AVG",
+        "group_by": [
+          "sender_age_group"
+        ],
+        "filters": [
+          {
+            "column": "merchant_category",
+            "operator": "==",
+            "value": "Shopping"
+          }
+        ],
+        "sort": {
+          "column": "amount (INR)",
+          "order": "DESC",
+          "limit": 1
+        }
+      },
+      "raw_json": {
+        "intent": "COMPARISON",
+        "confidence_score": 90,
+        "clarification_needed": false,
+        "clarification_question": null,
+        "logic": {
+          "target_column": "amount (INR)",
+          "target_value": null,
+          "operation": "AVG",
+          "group_by": [
+            "sender_age_group"
+          ],
+          "filters": [
+            {
+              "column": "merchant_category",
+              "operator": "==",
+              "value": "Shopping"
+            }
+          ],
+          "sort": {
+            "column": "amount (INR)",
+            "order": "DESC",
+            "limit": 1
+          }
+        }
+      }
+    },
+    "logic": {
+      "target_column": "amount (INR)",
+      "target_value": null,
+      "operation": "AVG",
+      "group_by": [
+        "sender_age_group"
+      ],
+      "filters": [
+        {
+          "column": "merchant_category",
+          "operator": "==",
+          "value": "Shopping"
+        }
+      ],
+      "sort": {
+        "column": "amount (INR)",
+        "order": "DESC",
+        "limit": 1
+      }
+    }
+  },
+  {
+    "query_id": 11,
+    "query": "What is the most frequently used merchant category for weekend transactions originating in Maharashtra?",
+    "module1_output": {
+      "status": "SUCCESS",
+      "logic": {
+        "target_column": "merchant_category",
+        "target_value": null,
+        "operation": "COUNT",
+        "group_by": [
+          "merchant_category"
+        ],
+        "filters": [
+          {
+            "column": "is_weekend",
+            "operator": "==",
+            "value": 1
+          },
+          {
+            "column": "sender_state",
+            "operator": "==",
+            "value": "Maharashtra"
+          }
+        ],
+        "sort": {
+          "column": "count",
+          "order": "DESC",
+          "limit": 1
+        }
+      },
+      "raw_json": {
+        "intent": "COMPARISON",
+        "confidence_score": 88,
+        "clarification_needed": false,
+        "clarification_question": null,
+        "logic": {
+          "target_column": "merchant_category",
+          "target_value": null,
+          "operation": "COUNT",
+          "group_by": [
+            "merchant_category"
+          ],
+          "filters": [
+            {
+              "column": "is_weekend",
+              "operator": "==",
+              "value": 1
+            },
+            {
+              "column": "sender_state",
+              "operator": "==",
+              "value": "Maharashtra"
+            }
+          ],
+          "sort": {
+            "column": "count",
+            "order": "DESC",
+            "limit": 1
+          }
+        }
+      }
+    },
+    "logic": {
+      "target_column": "merchant_category",
+      "target_value": null,
+      "operation": "COUNT",
+      "group_by": [
+        "merchant_category"
+      ],
+      "filters": [
+        {
+          "column": "is_weekend",
+          "operator": "==",
+          "value": 1
+        },
+        {
+          "column": "sender_state",
+          "operator": "==",
+          "value": "Maharashtra"
+        }
+      ],
+      "sort": {
+        "column": "count",
+        "order": "DESC",
+        "limit": 1
+      }
+    }
+  },
+  {
+    "query_id": 14,
+    "query": "How many successful P2P transactions over INR 5,000 occurred exactly between 2 AM and 4 AM on Sundays from senders located in Delhi?",
+    "module1_output": {
+      "status": "SUCCESS",
+      "logic": {
+        "target_column": "transaction id",
+        "target_value": null,
+        "operation": "COUNT",
+        "group_by": [],
+        "filters": [
+          {
+            "column": "transaction_status",
+            "operator": "==",
+            "value": "SUCCESS"
+          },
+          {
+            "column": "transaction type",
+            "operator": "==",
+            "value": "P2P"
+          },
+          {
+            "column": "amount (INR)",
+            "operator": ">",
+            "value": 5000
+          },
+          {
+            "column": "hour_of_day",
+            "operator": ">=",
+            "value": 2
+          },
+          {
+            "column": "hour_of_day",
+            "operator": "<",
+            "value": 4
+          },
+          {
+            "column": "day_of_week",
+            "operator": "==",
+            "value": "Sunday"
+          },
+          {
+            "column": "sender_state",
+            "operator": "==",
+            "value": "Delhi"
+          }
+        ],
+        "sort": null
+      },
+      "raw_json": {
+        "intent": "AGGREGATION",
+        "confidence_score": 90,
+        "clarification_needed": false,
+        "clarification_question": null,
+        "logic": {
+          "target_column": "transaction id",
+          "target_value": null,
+          "operation": "COUNT",
+          "group_by": [],
+          "filters": [
+            {
+              "column": "transaction_status",
+              "operator": "==",
+              "value": "SUCCESS"
+            },
+            {
+              "column": "transaction type",
+              "operator": "==",
+              "value": "P2P"
+            },
+            {
+              "column": "amount (INR)",
+              "operator": ">",
+              "value": 5000
+            },
+            {
+              "column": "hour_of_day",
+              "operator": ">=",
+              "value": 2
+            },
+            {
+              "column": "hour_of_day",
+              "operator": "<",
+              "value": 4
+            },
+            {
+              "column": "day_of_week",
+              "operator": "==",
+              "value": "Sunday"
+            },
+            {
+              "column": "sender_state",
+              "operator": "==",
+              "value": "Delhi"
+            }
+          ],
+          "sort": null
+        }
+      }
+    },
+    "logic": {
+      "target_column": "transaction id",
+      "target_value": null,
+      "operation": "COUNT",
+      "group_by": [],
+      "filters": [
+        {
+          "column": "transaction_status",
+          "operator": "==",
+          "value": "SUCCESS"
+        },
+        {
+          "column": "transaction type",
+          "operator": "==",
+          "value": "P2P"
+        },
+        {
+          "column": "amount (INR)",
+          "operator": ">",
+          "value": 5000
+        },
+        {
+          "column": "hour_of_day",
+          "operator": ">=",
+          "value": 2
+        },
+        {
+          "column": "hour_of_day",
+          "operator": "<",
+          "value": 4
+        },
+        {
+          "column": "day_of_week",
+          "operator": "==",
+          "value": "Sunday"
+        },
+        {
+          "column": "sender_state",
+          "operator": "==",
+          "value": "Delhi"
+        }
+      ],
+      "sort": null
+    }
+  }
+]
